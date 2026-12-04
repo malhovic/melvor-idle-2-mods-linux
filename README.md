@@ -1,5 +1,3 @@
-<a href="https://discord.gg/jFWUQeFjeZ"><img src="https://cdn.simpleicons.org/discord/5865F2" height="28" alt="Discord"></a>
-
 # Melvor Idle 2 mods for Linux
 
 This is my personal project to get a few Melvor Idle 2 mods working on my native Linux Steam install.
