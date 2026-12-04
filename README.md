@@ -1,6 +1,7 @@
 # Melvor Idle 2 mods for Linux
 
 This is my personal project to get a few Melvor Idle 2 mods working on my native Linux Steam install.
+All of the work within this repository have been created with Codex. This is AI written.
 3amlatte's original repository is the authoritative source for the full mod catalog, documentation,
 upstream downloads, and Windows or macOS setup. [Original Melvor Idle 2 mods repository](https://github.com/3amlatte/melvor-idle-2-mods)
 
