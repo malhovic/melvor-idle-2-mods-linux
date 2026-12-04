@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Existing mods bind to this assembly name and fixed assembly version. -->
+    <AssemblyName>MelvorModLoader</AssemblyName>
+    <RootNamespace>MelvorModLoader</RootNamespace>
+    <Version>0.2.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.2.0.0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Melvor Mod Loader for Linux</Product>
+    <AssemblyTitle>Melvor Mod Loader for Linux</AssemblyTitle>
+    <Description>Native Linux mod loader for Melvor Idle 2.</Description>
+    <Copyright>Copyright (c) 2026. MIT License.</Copyright>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">linux-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <!-- Directory.Build.props disables this for mod DLLs; a Godot bootstrap needs it. -->
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <IsModProject>false</IsModProject>
+    <UseAppHost>false</UseAppHost>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <GameData Condition="'$(GameData)' == '' and '$(MELVOR_GAMEDATA)' != ''">$(MELVOR_GAMEDATA)</GameData>
+    <GameData Condition="'$(GameData)' == ''">../../data_GamesByMalcs.Melvor2_linuxbsd_x86_64</GameData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="GodotSharp">
+      <HintPath>$(GameData)/GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GamesByMalcs.Melvor2">
+      <HintPath>$(GameData)/GamesByMalcs.Melvor2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.Reflection.Metadata.MetadataUpdater.IsSupported" Value="false" />
+    <RuntimeHostConfigurationOption Include="System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization" Value="false" />
+  </ItemGroup>
+</Project>

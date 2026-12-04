@@ -23,7 +23,9 @@ public sealed class ModViewerMod : IMod
     {
         _ctx = ctx;
 
-        Mods.ModsDir = Directory.GetParent(ctx.Directory)?.FullName ?? "";
+        Mods.ModsDir = OperatingSystem.IsLinux()
+            ? LinuxModsDir()
+            : Directory.GetParent(ctx.Directory)?.FullName ?? "";
         Mods.DisabledDir = Path.Combine(Directory.GetParent(Mods.ModsDir)?.FullName ?? "", "mods-disabled");
 
         _window = new ViewerWindow(ctx, Restart, ctx.Log);
@@ -59,15 +61,33 @@ public sealed class ModViewerMod : IMod
         _window.Toggle();
     }
 
+    static string LinuxModsDir()
+    {
+        string? custom = System.Environment.GetEnvironmentVariable("MELVOR_MODLOADER_MODS");
+        return string.IsNullOrWhiteSpace(custom)
+            ? Path.Combine(Path.GetDirectoryName(OS.GetExecutablePath())!, "mods")
+            : Path.GetFullPath(custom);
+    }
+
     void Restart()
     {
         try
         {
             // The old two-second timeout relaunched Steam before Melvor had finished closing.
             // Hand the wait to a detached helper that watches this exact process and starts
-            // Steam only after it has exited. Windows uses PowerShell; macOS uses /bin/sh.
+            // Steam only after it has exited.
             int pid = Process.GetCurrentProcess().Id;
-            if (OS.GetName() == "macOS")
+            if (OperatingSystem.IsLinux())
+            {
+                const string launcher = """
+                    while kill -0 "$1" 2>/dev/null; do sleep 1; done
+                    sleep 4
+                    exec xdg-open steam://rungameid/3218350
+                    """;
+                int helper = OS.CreateProcess("/bin/sh", new[] { "-c", launcher, "melvor-restart", pid.ToString() }, false);
+                if (helper <= 0) throw new InvalidOperationException("Could not start the Linux restart helper.");
+            }
+            else if (OS.GetName() == "macOS")
             {
                 string script = Path.Combine(Path.GetTempPath(), "3am-modviewer-restart.sh");
                 File.WriteAllText(script,

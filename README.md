@@ -1,13 +1,15 @@
 <a href="https://discord.gg/jFWUQeFjeZ"><img src="https://cdn.simpleicons.org/discord/5865F2" height="28" alt="Discord"></a>
 
-# Melvor Idle 2 mods
+# Melvor Idle 2 mods for Linux
 
-Source code for my **Melvor Idle 2** (Steam; Windows, plus an experimental macOS build) mods, built on
-[Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader).
+This is my personal project to get a few Melvor Idle 2 mods working on my native Linux Steam install.
+3amlatte's original repository is the authoritative source for the mods, their documentation, and
+upstream releases. [Original Melvor Idle 2 mods repository](https://github.com/3amlatte/melvor-idle-2-mods)
 
-**Downloads and installation: [Nexus Mods](https://www.nexusmods.com/melvoridle2).**
-This repository is for viewing the source. Don't install by copying files from here — use the
-zips on Nexus, which contain exactly the files the game needs.
+The Linux loader adapts 3amlatte's [Mod Loader for MacOS](https://github.com/3amlatte/Mod-Loader-for-MacOS)
+and follows the core API of falorfrozen's [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader).
+For Linux builds and installation, see [the Linux guide](LinuxLoader/README.md). The catalog below links
+to upstream mod downloads.
 
 | Mod | What it does | Install |
 |:--|:--|:--|
@@ -25,12 +27,12 @@ zips on Nexus, which contain exactly the files the game needs.
 | [ModViewer](ModViewer) | F2 mod list, developer groups, themes, mods-folder button, enable/disable, settings, mod windows, restart. | [Nexus](https://www.nexusmods.com/melvoridle2/mods/43) |
 | [3am Modpack](Modpack) | Every 3am mod in one download; Seed Return Lite/Max are optional alternatives. | [Nexus](https://www.nexusmods.com/melvoridle2/mods/60) |
 
-Tested with game **0.11.7-alpha** and Melvor Mod Loader **0.2.0**.
+The Linux loader **0.2.0** was smoke-tested with game **0.11.8-alpha.1**.
 
 > These are personal, fan-made mods. Some make the game easier than designed — that is the point.
 > Nothing is affiliated with Games by Malcs or Jagex.
 
-## Installing a mod
+## Upstream Windows and macOS installation
 
 1. Install [Melvor Mod Loader](https://www.nexusmods.com/melvoridle2/mods/2) first.
 2. Download the mod's zip from Nexus.
@@ -42,19 +44,25 @@ and extract the same zips into `~/Library/Application Support/MelvorModLoader`, 
 `.../MelvorModLoader/mods/<ModName>/`. Most mods are platform-neutral; Mod Viewer 0.1.12 added macOS versions
 of its folder and restart actions.
 
-There is no installer. On Windows, install [Mod Viewer](ModViewer) for an in-game mod list, settings,
+On Windows, install [Mod Viewer](ModViewer) for an in-game mod list, settings,
 enable/disable and quick restarts. Mod Viewer is already bundled with Mod Loader for MacOS, so macOS
 users do not install it separately. Without it, a mod with options reads `settings.json` from
 its own folder; delete the mod's folder to uninstall it.
+
+## Native Linux installation
+
+This repository includes a loader for UnlimitedOffline, Mod Viewer, Passive Cooking
+and Passive Smelting. Build it with `./scripts/build-linux.sh`, then run the generated `install.sh`
+with the native Linux game directory. You can also drop compatible mods into the game's `mods/`
+folder and restart. See [the Linux guide](LinuxLoader/README.md).
 
 Mod authors can group their mods automatically with a `group.txt` file; see
 [GROUPING.md](GROUPING.md).
 
 ## Releases
 
-Every mod update publishes a Windows package and a matching macOS package on Nexus and
-GitHub. Mod Viewer is the exception: macOS builds include it in the launcher, so it does not
-need a separate macOS download.
+Follow the original repository and Nexus links above for upstream release information. The Linux
+package can be built from this repository using the Linux guide.
 
 ## Offline behaviour
 

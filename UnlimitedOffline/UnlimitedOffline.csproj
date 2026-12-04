@@ -7,19 +7,21 @@
 
     <!-- Build straight into the game: mods\UnlimitedOffline\UnlimitedOffline.dll -->
     <OutputPath>$(GameDir)\mods\$(AssemblyName)\</OutputPath>
+    <GameData Condition="'$(GameData)' == ''">$(GameDir)\data_GamesByMalcs.Melvor2_windows_x86_64</GameData>
+    <LoaderData Condition="'$(LoaderData)' == ''">$(GameDir)\data_MelvorModLoader_windows_x86_64</LoaderData>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="MelvorModLoader">
-      <HintPath>$(GameDir)\data_MelvorModLoader_windows_x86_64\MelvorModLoader.dll</HintPath>
+      <HintPath>$(LoaderData)\MelvorModLoader.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="GodotSharp">
-      <HintPath>$(GameDir)\data_GamesByMalcs.Melvor2_windows_x86_64\GodotSharp.dll</HintPath>
+      <HintPath>$(GameData)\GodotSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="GamesByMalcs.Melvor2">
-      <HintPath>$(GameDir)\data_GamesByMalcs.Melvor2_windows_x86_64\GamesByMalcs.Melvor2.dll</HintPath>
+      <HintPath>$(GameData)\GamesByMalcs.Melvor2.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

@@ -13,7 +13,7 @@
 
   <!-- Every mod built from this repository gets the group/marker files automatically.
        A project can override ModGroup, or ship its own group.txt, without touching the build. -->
-  <Target Name="WriteModGroupMarkers" AfterTargets="Build">
+  <Target Name="WriteModGroupMarkers" AfterTargets="Build" Condition="'$(IsModProject)' != 'false'">
     <WriteLinesToFile File="$(OutputPath)group.txt" Lines="$(ModGroup)" Overwrite="false"
                       Condition="'$(OutputPath)' != '' and !Exists('$(OutputPath)group.txt')" />
     <WriteLinesToFile File="$(OutputPath)3am.mod" Lines="$(ModGroup)" Overwrite="false"
