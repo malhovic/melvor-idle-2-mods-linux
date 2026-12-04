@@ -26,11 +26,8 @@ MILESTONES TAB
   category returns to the normal milestone list.
 
 INSTALL
-  Extract this zip into the Melvor Idle 2 game folder, so the file ends up as
-  mods\PassiveCooking\PassiveCooking.dll
-  (Steam > Melvor Idle 2 > Manage > Browse local files)
-  The zip already contains the mods\PassiveCooking\ folder, so extract it into the game folder,
-  not into the mods folder.
+  Run the Linux loader package's installer or place the DLL at mods/PassiveCooking/PassiveCooking.dll
+  in the game directory. For other platforms, visit https://github.com/3amlatte/melvor-idle-2-mods.
 
 NOTES
   - Uses the game's own cooking action, so XP, success chance, preservation, products and
@@ -38,5 +35,5 @@ NOTES
   - No extra items: each tier produces more portions per cycle by shortening the interval,
     exactly like Passive Smelting.
   - If the recipe's requirements are not met, or materials/bank space are missing, the mod
-    writes a clear line to MelvorModLoader.log and waits.
+    writes a line to MelvorModLoader-linux.log and waits.
   - Unofficial, fan-made. Not affiliated with Games by Malcs or Jagex.

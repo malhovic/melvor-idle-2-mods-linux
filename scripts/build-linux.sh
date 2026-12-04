@@ -47,7 +47,6 @@ for mod in UnlimitedOffline ModViewer PassiveCooking PassiveSmelting; do
     mod_dir="$package_root/mods/$mod"
     dotnet build "$repo_root/$mod/$mod.csproj" \
         -c Release \
-        -p:GameDir="$game_dir" \
         -p:GameData="$game_data" \
         -p:LoaderData="$publish_dir" \
         -p:OutputPath="$mod_dir/"

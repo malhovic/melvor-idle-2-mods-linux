@@ -20,18 +20,11 @@ THINGS TO KNOW
   - The 100-year value is a practical "unlimited"; no real absence comes close.
 
 INSTALL
-  LINUX (native Steam build): install the Linux loader package from this repository; its installer
-  includes this mod and places both files in the native Linux game directory. Do not use Proton.
-
-  WINDOWS:
-  Extract this zip into the Melvor Idle 2 game folder, so the file ends up as
-  mods\UnlimitedOffline\UnlimitedOffline.dll
-  (Steam > Melvor Idle 2 > Manage > Browse local files)
-  The zip already contains the mods\UnlimitedOffline\ folder, so extract it into the game folder,
-  not into the mods folder.
+  Run the Linux loader package's installer or place the DLL at mods/UnlimitedOffline/UnlimitedOffline.dll
+  in the game directory. For other platforms, visit https://github.com/3amlatte/melvor-idle-2-mods.
 
 UNINSTALL
-  Delete the folder mods\UnlimitedOffline
+  Delete the folder mods/UnlimitedOffline.
 
 Unofficial, fan-made. Not affiliated with Games by Malcs or Jagex.
 

@@ -1,7 +1,9 @@
 <Project>
-  <!-- Shared by every mod in this folder. Override on the command line with -p:GameDir="...". -->
+  <!-- The Linux package build passes explicit game and loader assembly paths. -->
   <PropertyGroup>
-    <GameDir Condition="'$(GameDir)' == ''">G:\SteamLibrary\steamapps\common\Melvor Idle 2</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(MELVOR_GAME_DIR)</GameDir>
+    <GameData Condition="'$(GameData)' == '' and '$(GameDir)' != ''">$(GameDir)/data_GamesByMalcs.Melvor2_linuxbsd_x86_64</GameData>
+    <LoaderData Condition="'$(LoaderData)' == '' and '$(GameDir)' != ''">$(GameDir)/data_MelvorModLoader_linuxbsd_x86_64</LoaderData>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

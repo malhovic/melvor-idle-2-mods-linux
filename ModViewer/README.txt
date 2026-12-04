@@ -1,13 +1,7 @@
-MOD VIEWER 0.1.15
-for Melvor Idle 2 (tested on 0.11.7-alpha).
+MOD VIEWER 0.1.16
+Bundled with Melvor Mod Loader for Linux 0.2.0.
 
-Requires Melvor Mod Loader 0.2.0 or newer.
-  Windows: https://www.nexusmods.com/melvoridle2/mods/2
-  macOS:   https://github.com/3amlatte/Mod-Loader-for-MacOS
-Install the loader first; Mod Viewer will not load without it.
-
-Press F2, click the loader's Mods button, or press F1 to open a list of every installed mod, both
-enabled and disabled.
+Press F2 to open the list of enabled and disabled mods.
 
 GROUPS
   Mod authors can include group.txt in the mod package; Mod Viewer reads it automatically.
@@ -37,15 +31,14 @@ THEMES
   stand out.
 
 FOLDER
-  The "Mods Folder" button in the footer opens the game's mods folder in Explorer
-  (Finder on macOS).
+  The "Mods Folder" button opens the game's mods folder in your file manager.
 
 ENABLED / DISABLED
   Unchecking Enabled moves the mod's folder (or loose DLL) from mods\ to mods-disabled\.
   Checking it moves it back. The loader only scans mods\, so a disabled mod does not load on
   the next start. A running mod keeps running until then, and a banner reminds you to restart
   to see the updated list. The "Restart Game" button quits and launches Melvor Idle 2 again
-  through Steam (on macOS through /bin/sh and "open", instead of PowerShell).
+  through Steam.
 
 SETTINGS AND MOD WINDOWS
   Click a mod's name to open its settings, or, if it has no settings, its own window.
@@ -62,19 +55,11 @@ SETTINGS AND MOD WINDOWS
   other mods may need the restart.
 
 INSTALL
-  Windows: extract this zip into the Melvor Idle 2 game folder, so the file ends up as
-  mods\ModViewer\ModViewer.dll
-  (Steam > Melvor Idle 2 > Manage > Browse local files)
-  The zip already contains the mods\ModViewer\ folder, so extract it into the game folder,
-  not into the mods folder.
-
-  macOS: extract the zip into ~/Library/Application Support/MelvorModLoader, so it ends up
-  in ~/Library/Application Support/MelvorModLoader/mods/ModViewer/ModViewer.dll
-  (the experimental macOS loader uses that folder; F2 may need Fn on Apple keyboards).
+  Run the Linux loader package's installer or place the DLL at mods/ModViewer/ModViewer.dll
+  in the game directory. For other platforms, visit https://github.com/3amlatte/melvor-idle-2-mods.
 
 UNINSTALL
-  Delete the mods/ModViewer folder (mods is the game folder on Windows and
-  ~/Library/Application Support/MelvorModLoader on macOS).
+  Delete the mods/ModViewer folder from the game directory.
   Nothing is written to your save.
 
 Unofficial, fan-made. Not affiliated with Games by Malcs or Jagex.

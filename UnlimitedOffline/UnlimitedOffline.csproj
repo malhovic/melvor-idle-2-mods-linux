@@ -4,11 +4,6 @@
     <AssemblyName>UnlimitedOffline</AssemblyName>
     <RootNamespace>UnlimitedOffline</RootNamespace>
     <Version>0.1.3</Version>
-
-    <!-- Build straight into the game: mods\UnlimitedOffline\UnlimitedOffline.dll -->
-    <OutputPath>$(GameDir)\mods\$(AssemblyName)\</OutputPath>
-    <GameData Condition="'$(GameData)' == ''">$(GameDir)\data_GamesByMalcs.Melvor2_windows_x86_64</GameData>
-    <LoaderData Condition="'$(LoaderData)' == ''">$(GameDir)\data_MelvorModLoader_windows_x86_64</LoaderData>
   </PropertyGroup>
 
   <ItemGroup>
